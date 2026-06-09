@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-Marketer AI Pipeline Dashboard</title>
+    <!-- Outfit and Inter Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/frontend/style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="app-container">
+        
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-glow">
+                    <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                </div>
+                <div>
+                    <h1>Auto-Marketer</h1>
+                    <p class="subtitle">AI-Powered Campaign Orchestrator</p>
+                </div>
+            </div>
+            <div class="system-status" id="systemStatus">
+                <span class="status-badge loading"><i class="fa-solid fa-spinner fa-spin"></i> Checking API Providers...</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Input & Control -->
+            <section class="panel control-panel">
+                <div class="panel-header">
+                    <i class="fa-solid fa-sliders panel-icon"></i>
+                    <h2>Campaign Setup</h2>
+                </div>
+                
+                <form id="pipelineForm" class="control-form">
+                    <div class="input-group">
+                        <label for="urlInput">Product / Website URL</label>
+                        <div class="url-input-wrapper">
+                            <i class="fa-solid fa-link input-icon"></i>
+                            <input type="url" id="urlInput" placeholder="https://example.com/product" required>
+                        </div>
+                        <p class="input-tip">We'll scrape this URL for brand details and value propositions.</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="toneSelect">Brand Voice / Tone</label>
+                        <div class="select-wrapper">
+                            <i class="fa-solid fa-bullhorn input-icon"></i>
+                            <select id="toneSelect">
+                                <option value="Professional" selected>Professional & Trustworthy</option>
+                                <option value="Energetic">Energetic & Bold</option>
+                                <option value="Luxury">Luxury & Premium</option>
+                                <option value="Playful">Playful & Friendly</option>
+                                <option value="Casual">Casual & Relatable</option>
+                                <option value="Informative">Informative & Technical</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn btn-primary btn-glow">
+                        <i class="fa-solid fa-rocket"></i> Generate Campaign
+                    </button>
+                </form>
+
+                <!-- Scraper Fallback Trigger -->
+                <div class="fallback-container">
+                    <button class="btn btn-secondary btn-sm" id="toggleFallbackBtn">
+                        <i class="fa-solid fa-keyboard"></i> Manual Scraping Override / Fallback
+                    </button>
+                    <div class="fallback-field hidden" id="fallbackField">
+                        <label for="manualTextInput">Manual Content Text</label>
+                        <textarea id="manualTextInput" placeholder="Paste the website text content here if scraping is blocked or fails..." rows="5"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Middle Panel: Pipeline Steps Progress -->
+            <section class="panel pipeline-panel">
+                <div class="panel-header">
+                    <i class="fa-solid fa-bars-staged panel-icon"></i>
+                    <h2>Execution Pipeline</h2>
+                </div>
+
+                <div class="pipeline-stepper">
+                    <!-- Step 1: Scrape -->
+                    <div class="step-item" id="stepScrape">
+                        <div class="step-num"><i class="fa-solid fa-globe"></i></div>
+                        <div class="step-content">
+                            <h3>1. Scrape & Parse</h3>
+                            <p class="step-desc">Extracting core site data and structural text...</p>
+                            <div class="step-meta hidden" id="scrapeMeta"></div>
+                        </div>
+                        <div class="step-status"><i class="fa-solid fa-circle-notch status-idle"></i></div>
+                    </div>
+
+                    <!-- Step 2: Synthesis -->
+                    <div class="step-item" id="stepSynthesis">
+                        <div class="step-num"><i class="fa-solid fa-pen-nib"></i></div>
+                        <div class="step-content">
+                            <h3>2. Caption Synthesis</h3>
+                            <p class="step-desc">Generating punchy 2-sentence social copy...</p>
+                            <div class="caption-edit-box hidden" id="captionEditBox">
+                                <textarea id="captionResult" rows="3"></textarea>
+                                <span class="badge badge-edit"><i class="fa-solid fa-edit"></i> Edit before next step</span>
+                            </div>
+                        </div>
+                        <div class="step-status"><i class="fa-solid fa-circle-notch status-idle"></i></div>
+                    </div>
+
+                    <!-- Step 3: Prompt Translation -->
+                    <div class="step-item" id="stepPrompt">
+                        <div class="step-num"><i class="fa-solid fa-language"></i></div>
+                        <div class="step-content">
+                            <h3>3. Prompt Translation</h3>
+                            <p class="step-desc">Translating brand details into descriptive image prompts...</p>
+                            <div class="prompt-edit-box hidden" id="promptEditBox">
+                                <textarea id="promptResult" rows="3"></textarea>
+                                <span class="badge badge-edit"><i class="fa-solid fa-edit"></i> Edit before image generation</span>
+                            </div>
+                        </div>
+                        <div class="step-status"><i class="fa-solid fa-circle-notch status-idle"></i></div>
+                    </div>
+
+                    <!-- Step 4: Vision -->
+                    <div class="step-item" id="stepVision">
+                        <div class="step-num"><i class="fa-solid fa-image"></i></div>
+                        <div class="step-content">
+                            <h3>4. Graphic Generation</h3>
+                            <p class="step-desc">Running image generator and downloading assets...</p>
+                        </div>
+                        <div class="step-status"><i class="fa-solid fa-circle-notch status-idle"></i></div>
+                    </div>
+                </div>
+
+                <!-- Custom Console Logger -->
+                <div class="console-box">
+                    <div class="console-header">
+                        <span><i class="fa-solid fa-terminal"></i> Terminal Logs</span>
+                        <button id="clearLogsBtn"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                    <div class="console-logs" id="consoleLogs">
+                        <div class="log-line text-muted">[system] Dashboard connected. Ready to start.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Final Assets Preview -->
+            <section class="panel preview-panel">
+                <div class="panel-header">
+                    <i class="fa-solid fa-wand-magic panel-icon"></i>
+                    <h2>Asset Showcase</h2>
+                </div>
+
+                <div class="preview-container" id="previewContainer">
+                    <div class="preview-empty" id="previewEmpty">
+                        <i class="fa-solid fa-photo-film empty-icon"></i>
+                        <p>No campaign generated yet.</p>
+                        <p class="sub-empty">Enter a URL on the left to watch the AI pipeline in action.</p>
+                    </div>
+
+                    <div class="campaign-card hidden" id="campaignCard">
+                        <div class="campaign-image-container">
+                            <img id="campaignImg" src="" alt="Marketing Graphic">
+                            <div class="image-overlay">
+                                <span id="campaignBadge" class="card-tone-badge">Professional</span>
+                            </div>
+                        </div>
+                        <div class="campaign-info">
+                            <div class="info-header">
+                                <span class="info-domain" id="campaignDomain">example.com</span>
+                                <span class="info-date" id="campaignDate">Today</span>
+                            </div>
+                            <p class="campaign-caption" id="campaignCaption">Your beautiful marketing caption will appear here overlaying the image block.</p>
+                        </div>
+                        
+                        <div class="campaign-actions">
+                            <a id="downloadImageBtn" href="#" download class="btn btn-secondary btn-sm">
+                                <i class="fa-solid fa-download"></i> Save Image
+                            </a>
+                            <button id="copyCaptionBtn" class="btn btn-secondary btn-sm">
+                                <i class="fa-solid fa-copy"></i> Copy Caption
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <div class="section-header">
+                <div>
+                    <h2><i class="fa-solid fa-images"></i> Historical Campaign Vault</h2>
+                    <p class="section-subtitle">Browse and reload your locally saved marketing materials</p>
+                </div>
+                <button id="refreshGalleryBtn" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-rotate"></i> Refresh Vault
+                </button>
+            </div>
+            
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery Cards will be injected here -->
+                <div class="gallery-loading">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Loading saved campaigns...
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2026 Auto-Marketer Pipeline Tool. Built with resilient fallback routing.</p>
+        </footer>
+    </div>
+
+    <script src="/frontend/app.js"></script>
+</body>
+</html>

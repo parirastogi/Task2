@@ -1,0 +1,25 @@
+# Private environment variables containing API keys
+.env
+
+# Python build and cache artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Local generated campaigns (so they don't bloat the repository)
+outputs/
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE Configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
